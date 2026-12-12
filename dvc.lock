@@ -25,7 +25,7 @@ stages:
       size: 12288
     - path: params.yaml
       hash: md5
-      md5: 06da1dcca63b3b0d6c117e15b22206ea
+      md5: a2cc20b3cb2817fc6eab37cac183ab13
       size: 272
     - path: src/train.py
       hash: md5
@@ -34,16 +34,16 @@ stages:
     outs:
     - path: metrics/feature_importances.json
       hash: md5
-      md5: 75418b77b21ef860577907d4d349ecca
-      size: 397
+      md5: ce67539464be7d1067a54b82aeee52a5
+      size: 398
     - path: metrics/train_metrics.json
       hash: md5
-      md5: c0fb797253587e7b3cedd350c2761201
-      size: 140
+      md5: 3f48d9d6e9aef6101f8d21340b68e802
+      size: 125
     - path: models/random_forest.pkl
       hash: md5
-      md5: 60b5cfde08e886ed2dfcd75dbb0d849d
-      size: 163457
+      md5: 803c190eda8e0f7b78260034697c2778
+      size: 91649
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -53,8 +53,8 @@ stages:
       size: 12288
     - path: models/random_forest.pkl
       hash: md5
-      md5: 60b5cfde08e886ed2dfcd75dbb0d849d
-      size: 163457
+      md5: 803c190eda8e0f7b78260034697c2778
+      size: 91649
     - path: src/evaluate.py
       hash: md5
       md5: e11884d89da6c60134cbf893ef3f979a
@@ -62,23 +62,23 @@ stages:
     outs:
     - path: metrics/class_metrics.json
       hash: md5
-      md5: fd570daa9f97f0d4e056173c135a5e56
-      size: 405
+      md5: 09b03ff505319d834cde1c03de223ecc
+      size: 461
     - path: metrics/eval_metrics.json
       hash: md5
-      md5: ff2c18b881d958cbfb16f7d84105ea79
-      size: 71
+      md5: 882f19fcd2208a7067d5479bd41ba142
+      size: 57
   deploy:
     cmd: python scripts/deploy.py
     deps:
     - path: metrics/eval_metrics.json
       hash: md5
-      md5: ff2c18b881d958cbfb16f7d84105ea79
-      size: 71
+      md5: 882f19fcd2208a7067d5479bd41ba142
+      size: 57
     - path: models/random_forest.pkl
       hash: md5
-      md5: 60b5cfde08e886ed2dfcd75dbb0d849d
-      size: 163457
+      md5: 803c190eda8e0f7b78260034697c2778
+      size: 91649
     - path: scripts/deploy.py
       hash: md5
       md5: b0a9f040e3f1413f473c179740fa140b
